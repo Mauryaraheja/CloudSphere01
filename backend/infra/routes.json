@@ -1,0 +1,53 @@
+{
+    "Items": [
+        {
+            "ApiKeyRequired": false,
+            "AuthorizationType": "JWT",
+            "AuthorizerId": "0m1myl",
+            "RouteId": "0v9o8ml",
+            "RouteKey": "GET /history",
+            "Target": "integrations/8hxeqvu"
+        },
+        {
+            "ApiKeyRequired": false,
+            "AuthorizationType": "JWT",
+            "AuthorizerId": "0m1myl",
+            "RouteId": "6mtll9v",
+            "RouteKey": "GET /alerts",
+            "Target": "integrations/ajh6rek"
+        },
+        {
+            "ApiKeyRequired": false,
+            "AuthorizationType": "JWT",
+            "AuthorizerId": "0m1myl",
+            "RouteId": "nm8i7pb",
+            "RouteKey": "POST /settings",
+            "Target": "integrations/838pw8c"
+        },
+        {
+            "ApiKeyRequired": false,
+            "AuthorizationType": "JWT",
+            "AuthorizerId": "0m1myl",
+            "RouteId": "o5wkj29",
+            "RouteKey": "GET /profile",
+            "Target": "integrations/hzh1mgl"
+        },
+        {
+            "ApiKeyRequired": false,
+            "AuthorizationType": "JWT",
+            "AuthorizerId": "0m1myl",
+            "RequestParameters": {},
+            "RouteId": "w7akm3h",
+            "RouteKey": "GET /metrics",
+            "Target": "integrations/gwltfu7"
+        },
+        {
+            "ApiKeyRequired": false,
+            "AuthorizationType": "JWT",
+            "AuthorizerId": "0m1myl",
+            "RouteId": "ysnofkq",
+            "RouteKey": "GET /settings",
+            "Target": "integrations/838pw8c"
+        }
+    ]
+}

@@ -1,0 +1,48 @@
+{
+    "FunctionName": "cloudsphere-generateMetrics",
+    "FunctionArn": "arn:aws:lambda:ap-southeast-2:<ACCOUNT_ID>:function:cloudsphere-generateMetrics",
+    "Runtime": "nodejs22.x",
+    "Role": "arn:aws:iam::<ACCOUNT_ID>:role/cloudsphere-generateMetrics-role",
+    "Handler": "index.handler",
+    "CodeSize": 2733,
+    "Description": "",
+    "Timeout": 10,
+    "MemorySize": 256,
+    "LastModified": "2026-11-23T06:06:57.000+0000",
+    "CodeSha256": "UqhMWplETxxPI3jXVRJVfFZRsLaFy22uIfbjjPCrbbg=",
+    "Version": "$LATEST",
+    "Environment": {
+        "Variables": {
+            "API_ID": "<API_ID>",
+            "COOLDOWN_MINUTES": "60",
+            "TOPIC_ARN": "arn:aws:sns:ap-southeast-2:<ACCOUNT_ID>:cloudsphere-alerts",
+            "SETTINGS_TABLE": "CloudSphere-Settings",
+            "ALERTS_TABLE": "CloudSphere-Alerts",
+            "METRICS_TABLE": "CloudSphere-Metrics"
+        }
+    },
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "RevisionId": "b47a1d3a-0d7a-4db6-a4a9-d0db6fc62f61",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+        "x86_64"
+    ],
+    "EphemeralStorage": {
+        "Size": 512
+    },
+    "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+        "RuntimeVersionArn": "arn:aws:lambda:ap-southeast-2::runtime:09df3fd31006b3bff78bca8338d7d77cfc8b321e1b96d36184df48638ad1637d"
+    },
+    "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/cloudsphere-generateMetrics"
+    }
+}

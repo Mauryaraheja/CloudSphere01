@@ -1,0 +1,221 @@
+[
+    {
+        "lambda":  "cloudsphere-getMetrics",
+        "role":  "cloudsphere-getMetrics-role",
+        "attachedPolicies":  [
+                                 {
+                                     "name":  "AWSLambdaBasicExecutionRole",
+                                     "arn":  "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+                                     "document":  null
+                                 }
+                             ],
+        "inlinePolicies":  [
+                               {
+                                   "name":  "ReadMetricsTable",
+                                   "document":  {
+                                                    "Version":  "2012-10-17",
+                                                    "Statement":  [
+                                                                      {
+                                                                          "Effect":  "Allow",
+                                                                          "Action":  [
+                                                                                         "dynamodb:Query"
+                                                                                     ],
+                                                                          "Resource":  "arn:aws:dynamodb:ap-southeast-2:<ACCOUNT_ID>:table/CloudSphere-Metrics"
+                                                                      }
+                                                                  ]
+                                                }
+                               }
+                           ]
+    },
+    {
+        "lambda":  "cloudsphere-generateMetrics",
+        "role":  "cloudsphere-generateMetrics-role",
+        "attachedPolicies":  [
+                                 {
+                                     "name":  "WriteMetricsTable",
+                                     "arn":  "arn:aws:iam::<ACCOUNT_ID>:policy/WriteMetricsTable",
+                                     "document":  {
+                                                      "Version":  "2012-10-17",
+                                                      "Statement":  [
+                                                                        {
+                                                                            "Effect":  "Allow",
+                                                                            "Action":  [
+                                                                                           "dynamodb:Query",
+                                                                                           "dynamodb:PutItem"
+                                                                                       ],
+                                                                            "Resource":  "arn:aws:dynamodb:ap-southeast-2:<ACCOUNT_ID>:table/CloudSphere-Metrics"
+                                                                        }
+                                                                    ]
+                                                  }
+                                 },
+                                 {
+                                     "name":  "AWSLambdaBasicExecutionRole",
+                                     "arn":  "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+                                     "document":  null
+                                 }
+                             ],
+        "inlinePolicies":  [
+                               {
+                                   "name":  "AlertsAccess",
+                                   "document":  {
+                                                    "Version":  "2012-10-17",
+                                                    "Statement":  [
+                                                                      {
+                                                                          "Effect":  "Allow",
+                                                                          "Action":  [
+                                                                                         "dynamodb:GetItem"
+                                                                                     ],
+                                                                          "Resource":  "arn:aws:dynamodb:ap-southeast-2:<ACCOUNT_ID>:table/CloudSphere-Settings"
+                                                                      },
+                                                                      {
+                                                                          "Effect":  "Allow",
+                                                                          "Action":  [
+                                                                                         "dynamodb:PutItem",
+                                                                                         "dynamodb:Query"
+                                                                                     ],
+                                                                          "Resource":  "arn:aws:dynamodb:ap-southeast-2:<ACCOUNT_ID>:table/CloudSphere-Alerts"
+                                                                      },
+                                                                      {
+                                                                          "Effect":  "Allow",
+                                                                          "Action":  [
+                                                                                         "sns:Publish"
+                                                                                     ],
+                                                                          "Resource":  "arn:aws:sns:ap-southeast-2:<ACCOUNT_ID>:cloudsphere-alerts"
+                                                                      }
+                                                                  ]
+                                                }
+                               },
+                               {
+                                   "name":  "ReadAwsMetrics",
+                                   "document":  {
+                                                    "Version":  "2012-10-17",
+                                                    "Statement":  [
+                                                                      {
+                                                                          "Effect":  "Allow",
+                                                                          "Action":  [
+                                                                                         "cloudwatch:GetMetricStatistics"
+                                                                                     ],
+                                                                          "Resource":  "*"
+                                                                      },
+                                                                      {
+                                                                          "Effect":  "Allow",
+                                                                          "Action":  [
+                                                                                         "dynamodb:DescribeTable"
+                                                                                     ],
+                                                                          "Resource":  [
+                                                                                           "arn:aws:dynamodb:ap-southeast-2:<ACCOUNT_ID>:table/CloudSphere-Metrics",
+                                                                                           "arn:aws:dynamodb:ap-southeast-2:<ACCOUNT_ID>:table/CloudSphere-Alerts",
+                                                                                           "arn:aws:dynamodb:ap-southeast-2:<ACCOUNT_ID>:table/CloudSphere-Settings"
+                                                                                       ]
+                                                                      }
+                                                                  ]
+                                                }
+                               }
+                           ]
+    },
+    {
+        "lambda":  "cloudsphere-getHistory",
+        "role":  "cloudsphere-getHistory-role",
+        "attachedPolicies":  [
+                                 {
+                                     "name":  "AWSLambdaBasicExecutionRole",
+                                     "arn":  "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+                                     "document":  null
+                                 }
+                             ],
+        "inlinePolicies":  [
+                               {
+                                   "name":  "CloudSphere-getHistory-query-metrics",
+                                   "document":  {
+                                                    "Version":  "2012-10-17",
+                                                    "Statement":  [
+                                                                      {
+                                                                          "Sid":  "QueryMetricsTable",
+                                                                          "Effect":  "Allow",
+                                                                          "Action":  "dynamodb:Query",
+                                                                          "Resource":  "arn:aws:dynamodb:ap-southeast-2:<ACCOUNT_ID>:table/CloudSphere-Metrics"
+                                                                      }
+                                                                  ]
+                                                }
+                               }
+                           ]
+    },
+    {
+        "lambda":  "cloudsphere-getAlerts",
+        "role":  "cloudsphere-getAlerts-role",
+        "attachedPolicies":  [
+                                 {
+                                     "name":  "AWSLambdaBasicExecutionRole",
+                                     "arn":  "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+                                     "document":  null
+                                 }
+                             ],
+        "inlinePolicies":  [
+                               {
+                                   "name":  "CloudSphere-getAlerts-query-alerts",
+                                   "document":  {
+                                                    "Version":  "2012-10-17",
+                                                    "Statement":  [
+                                                                      {
+                                                                          "Sid":  "QueryAlertsTable",
+                                                                          "Effect":  "Allow",
+                                                                          "Action":  "dynamodb:Query",
+                                                                          "Resource":  "arn:aws:dynamodb:ap-southeast-2:<ACCOUNT_ID>:table/CloudSphere-Alerts"
+                                                                      }
+                                                                  ]
+                                                }
+                               }
+                           ]
+    },
+    {
+        "lambda":  "cloudsphere-settings",
+        "role":  "cloudsphere-settings-role",
+        "attachedPolicies":  [
+                                 {
+                                     "name":  "AWSLambdaBasicExecutionRole",
+                                     "arn":  "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+                                     "document":  null
+                                 }
+                             ],
+        "inlinePolicies":  [
+                               {
+                                   "name":  "CloudSphere-settings-read-update",
+                                   "document":  {
+                                                    "Version":  "2012-10-17",
+                                                    "Statement":  [
+                                                                      {
+                                                                          "Sid":  "ReadUpdateGlobalSettingsOnly",
+                                                                          "Effect":  "Allow",
+                                                                          "Action":  [
+                                                                                         "dynamodb:GetItem",
+                                                                                         "dynamodb:UpdateItem"
+                                                                                     ],
+                                                                          "Resource":  "arn:aws:dynamodb:ap-southeast-2:<ACCOUNT_ID>:table/CloudSphere-Settings",
+                                                                          "Condition":  {
+                                                                                            "ForAllValues:StringEquals":  {
+                                                                                                                              "dynamodb:LeadingKeys":  [
+                                                                                                                                                           "GLOBAL"
+                                                                                                                                                       ]
+                                                                                                                          }
+                                                                                        }
+                                                                      }
+                                                                  ]
+                                                }
+                               }
+                           ]
+    },
+    {
+        "lambda":  "cloudsphere-profile",
+        "role":  "cloudsphere-profile-role-bzlx7ax8",
+        "attachedPolicies":  [
+                                 {
+                                     "name":  "AWSLambdaBasicExecutionRole",
+                                     "arn":  "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+                                     "document":  null
+                                 }
+                             ],
+        "inlinePolicies":  [
+
+                           ]
+    }
+]

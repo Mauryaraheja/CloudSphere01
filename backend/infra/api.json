@@ -1,0 +1,28 @@
+{
+    "ApiEndpoint": "https://<API_ID>.execute-api.ap-southeast-2.amazonaws.com",
+    "ApiId": "<API_ID>",
+    "ApiKeySelectionExpression": "$request.header.x-api-key",
+    "CorsConfiguration": {
+        "AllowCredentials": false,
+        "AllowHeaders": [
+            "authorization",
+            "content-type"
+        ],
+        "AllowMethods": [
+            "GET",
+            "POST",
+            "OPTIONS"
+        ],
+        "AllowOrigins": [
+            "*"
+        ],
+        "MaxAge": 3600
+    },
+    "CreatedDate": "2026-11-22T08:46:30+00:00",
+    "DisableExecuteApiEndpoint": false,
+    "IpAddressType": "ipv4",
+    "Name": "cloudsphere-api",
+    "ProtocolType": "HTTP",
+    "RouteSelectionExpression": "$request.method $request.path",
+    "Tags": {}
+}

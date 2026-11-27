@@ -1,0 +1,38 @@
+{
+    "FunctionName": "cloudsphere-getHistory",
+    "FunctionArn": "arn:aws:lambda:ap-southeast-2:<ACCOUNT_ID>:function:cloudsphere-getHistory",
+    "Runtime": "nodejs22.x",
+    "Role": "arn:aws:iam::<ACCOUNT_ID>:role/cloudsphere-getHistory-role",
+    "Handler": "index.handler",
+    "CodeSize": 870,
+    "Description": "",
+    "Timeout": 3,
+    "MemorySize": 128,
+    "LastModified": "2026-11-23T05:46:23.000+0000",
+    "CodeSha256": "wUcIrYdKG9qLzOlTsweqWKQlZhDoX0eX0+MPnjgtkUk=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "RevisionId": "c32ad12e-7bb5-422e-92b2-05c42c0a1506",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+        "x86_64"
+    ],
+    "EphemeralStorage": {
+        "Size": 512
+    },
+    "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+        "RuntimeVersionArn": "arn:aws:lambda:ap-southeast-2::runtime:09df3fd31006b3bff78bca8338d7d77cfc8b321e1b96d36184df48638ad1637d"
+    },
+    "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/cloudsphere-getHistory"
+    }
+}

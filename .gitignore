@@ -1,0 +1,22 @@
+@'
+# local settings and secrets
+.env
+.env.*
+!.env.example
+.aws/
+
+# dependencies and build output
+node_modules/
+dist/
+
+# logs and scratch files
+*.log
+*.zip
+out*.json
+spike.json
+
+# system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+'@ | Set-Content -Encoding ascii "D:\Scratch\cloudsphere-public\.gitignore"

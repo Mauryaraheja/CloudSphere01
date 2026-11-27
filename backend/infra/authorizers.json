@@ -1,0 +1,18 @@
+{
+    "Items": [
+        {
+            "AuthorizerId": "0m1myl",
+            "AuthorizerType": "JWT",
+            "IdentitySource": [
+                "$request.header.Authorization"
+            ],
+            "JwtConfiguration": {
+                "Audience": [
+                    "<APP_CLIENT_ID>"
+                ],
+                "Issuer": "https://cognito-idp.ap-southeast-2.amazonaws.com/<USER_POOL_ID>"
+            },
+            "Name": "cognito-jwt"
+        }
+    ]
+}

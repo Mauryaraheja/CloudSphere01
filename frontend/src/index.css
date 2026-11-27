@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #f4f4f2;
+  --surface: #ffffff;
+  --fg: #0b0b0b;
+  --muted: #646464;
+  --faint: #a3a3a0;
+  --line: #e1e1dd;
+  --ok: #1d7347;
+  --warn: #9a5c00;
+  --crit: #c1272d;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --surface: #121212;
+  --fg: #ededeb;
+  --muted: #9b9b98;
+  --faint: #5c5c5a;
+  --line: #262626;
+  --ok: #52b582;
+  --warn: #e2a33b;
+  --crit: #f2575d;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-crit: var(--crit);
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@layer base {
+  html { background: var(--bg); }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .font-mono { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  ::selection { background: var(--fg); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  input[type="number"]::-webkit-inner-spin-button { opacity: 0.4; }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    height: 2.25rem; padding: 0 0.875rem;
+    font-size: 0.875rem; font-weight: 500;
+    border: 1px solid var(--fg);
+    transition: background-color 120ms, color 120ms, opacity 120ms;
+  }
+  .btn-primary { background: var(--fg); color: var(--bg); }
+  .btn-primary:hover:not(:disabled) { opacity: 0.85; }
+  .btn-ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+  .btn-ghost:hover:not(:disabled) { border-color: var(--fg); }
+  .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .field {
+    width: 100%; height: 2.5rem; padding: 0 0.75rem;
+    background: var(--surface); color: var(--fg);
+    border: 1px solid var(--line);
+    transition: border-color 120ms;
+  }
+  .field:hover { border-color: var(--faint); }
+  .field:focus { outline: none; border-color: var(--fg); box-shadow: 0 0 0 1px var(--fg); }
+  .field[aria-invalid="true"] { border-color: var(--crit); box-shadow: 0 0 0 1px var(--crit); }
+  .panel { background: var(--surface); border: 1px solid var(--line); }
+  .skeleton {
+    background: linear-gradient(90deg, var(--line) 0%, color-mix(in srgb, var(--line) 40%, transparent) 50%, var(--line) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.animate-fade-in { animation: fade-in 220ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Recharts focus outline on the svg wrapper is noisy */
+.recharts-wrapper:focus, .recharts-surface:focus { outline: none; }

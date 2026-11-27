@@ -1,0 +1,10 @@
+{
+  "AllowOrigins": [
+    "http://<FRONTEND_SITE_HOST>",
+    "http://localhost:5173"
+  ],
+  "AllowMethods": ["GET", "POST", "OPTIONS"],
+  "AllowHeaders": ["authorization", "content-type"],
+  "AllowCredentials": false,
+  "MaxAge": 3600
+}

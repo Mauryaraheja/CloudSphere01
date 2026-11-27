@@ -1,0 +1,23 @@
+{
+    "Arn": "arn:aws:scheduler:ap-southeast-2:<ACCOUNT_ID>:schedule/default/cloudsphere-every-minute",
+    "GroupName": "default",
+    "Name": "cloudsphere-every-minute",
+    "ScheduleExpression": "rate(1 minutes)",
+    "Description": "",
+    "ScheduleExpressionTimezone": "Asia/Calcutta",
+    "State": "ENABLED",
+    "CreationDate": "2026-11-22T15:13:51.912000+05:30",
+    "LastModificationDate": "2026-11-23T04:36:32.236000+05:30",
+    "Target": {
+        "Arn": "arn:aws:lambda:ap-southeast-2:<ACCOUNT_ID>:function:cloudsphere-generateMetrics",
+        "RoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_15df9f323b",
+        "RetryPolicy": {
+            "MaximumEventAgeInSeconds": 86400,
+            "MaximumRetryAttempts": 0
+        }
+    },
+    "FlexibleTimeWindow": {
+        "Mode": "OFF"
+    },
+    "ActionAfterCompletion": "NONE"
+}

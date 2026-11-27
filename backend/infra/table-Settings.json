@@ -1,0 +1,32 @@
+{
+    "AttributeDefinitions": [
+        {
+            "AttributeName": "userId",
+            "AttributeType": "S"
+        }
+    ],
+    "TableName": "CloudSphere-Settings",
+    "KeySchema": [
+        {
+            "AttributeName": "userId",
+            "KeyType": "HASH"
+        }
+    ],
+    "TableStatus": "ACTIVE",
+    "CreationDateTime": "2026-11-22T13:14:35.296000+05:30",
+    "ProvisionedThroughput": {
+        "NumberOfDecreasesToday": 0,
+        "ReadCapacityUnits": 2,
+        "WriteCapacityUnits": 2
+    },
+    "TableSizeBytes": 61,
+    "ItemCount": 1,
+    "TableArn": "arn:aws:dynamodb:ap-southeast-2:<ACCOUNT_ID>:table/CloudSphere-Settings",
+    "TableId": "3cdbc3d6-8258-450f-96ff-5dd4982a030f",
+    "DeletionProtectionEnabled": false,
+    "WarmThroughput": {
+        "ReadUnitsPerSecond": 2,
+        "WriteUnitsPerSecond": 2,
+        "Status": "ACTIVE"
+    }
+}

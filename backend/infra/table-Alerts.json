@@ -1,0 +1,40 @@
+{
+    "AttributeDefinitions": [
+        {
+            "AttributeName": "cloudProvider",
+            "AttributeType": "S"
+        },
+        {
+            "AttributeName": "timestamp",
+            "AttributeType": "N"
+        }
+    ],
+    "TableName": "CloudSphere-Alerts",
+    "KeySchema": [
+        {
+            "AttributeName": "cloudProvider",
+            "KeyType": "HASH"
+        },
+        {
+            "AttributeName": "timestamp",
+            "KeyType": "RANGE"
+        }
+    ],
+    "TableStatus": "ACTIVE",
+    "CreationDateTime": "2026-11-22T13:13:13.176000+05:30",
+    "ProvisionedThroughput": {
+        "NumberOfDecreasesToday": 0,
+        "ReadCapacityUnits": 5,
+        "WriteCapacityUnits": 5
+    },
+    "TableSizeBytes": 6726,
+    "ItemCount": 36,
+    "TableArn": "arn:aws:dynamodb:ap-southeast-2:<ACCOUNT_ID>:table/CloudSphere-Alerts",
+    "TableId": "97dda5e0-8217-4513-93e3-49c5f9e5a158",
+    "DeletionProtectionEnabled": false,
+    "WarmThroughput": {
+        "ReadUnitsPerSecond": 5,
+        "WriteUnitsPerSecond": 5,
+        "Status": "ACTIVE"
+    }
+}

@@ -1,0 +1,43 @@
+{
+    "AttributeDefinitions": [
+        {
+            "AttributeName": "cloudProvider",
+            "AttributeType": "S"
+        },
+        {
+            "AttributeName": "timestamp",
+            "AttributeType": "N"
+        }
+    ],
+    "TableName": "CloudSphere-Metrics",
+    "KeySchema": [
+        {
+            "AttributeName": "cloudProvider",
+            "KeyType": "HASH"
+        },
+        {
+            "AttributeName": "timestamp",
+            "KeyType": "RANGE"
+        }
+    ],
+    "TableStatus": "ACTIVE",
+    "CreationDateTime": "2026-11-22T12:50:45.302000+05:30",
+    "ProvisionedThroughput": {
+        "NumberOfDecreasesToday": 0,
+        "ReadCapacityUnits": 5,
+        "WriteCapacityUnits": 5
+    },
+    "TableSizeBytes": 242106,
+    "ItemCount": 3226,
+    "TableArn": "arn:aws:dynamodb:ap-southeast-2:<ACCOUNT_ID>:table/CloudSphere-Metrics",
+    "TableId": "7efbdd35-e005-48cf-9159-62d7b4cf6f67",
+    "TableClassSummary": {
+        "TableClass": "STANDARD"
+    },
+    "DeletionProtectionEnabled": false,
+    "WarmThroughput": {
+        "ReadUnitsPerSecond": 5,
+        "WriteUnitsPerSecond": 5,
+        "Status": "ACTIVE"
+    }
+}

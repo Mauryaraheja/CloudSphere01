@@ -1,0 +1,38 @@
+{
+    "FunctionName": "cloudsphere-profile",
+    "FunctionArn": "arn:aws:lambda:ap-southeast-2:<ACCOUNT_ID>:function:cloudsphere-profile",
+    "Runtime": "nodejs22.x",
+    "Role": "arn:aws:iam::<ACCOUNT_ID>:role/cloudsphere-profile-role-bzlx7ax8",
+    "Handler": "index.handler",
+    "CodeSize": 416,
+    "Description": "",
+    "Timeout": 3,
+    "MemorySize": 128,
+    "LastModified": "2026-11-23T06:39:17.000+0000",
+    "CodeSha256": "rYqclq8a8qlwUSpljQ+RIzRaLMqHdNaZvwYJLoo1nt4=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "RevisionId": "e1969195-db74-41f7-96b7-89214e5308fe",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+        "x86_64"
+    ],
+    "EphemeralStorage": {
+        "Size": 512
+    },
+    "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+        "RuntimeVersionArn": "arn:aws:lambda:ap-southeast-2::runtime:09df3fd31006b3bff78bca8338d7d77cfc8b321e1b96d36184df48638ad1637d"
+    },
+    "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/cloudsphere-profile"
+    }
+}
